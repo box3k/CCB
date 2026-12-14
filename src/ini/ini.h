@@ -21,6 +21,7 @@ namespace ini {
         std::string toString(void);
         //读写  自动创建
         std::string& operator[](std::string key_);
+        const std::vector<std::pair<std::string,std::string>>& data(void);
     };
 
     //ini对象

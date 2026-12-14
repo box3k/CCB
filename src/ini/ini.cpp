@@ -45,6 +45,10 @@ namespace ini {
         }
         return result;
     }
+
+    const std::vector<std::pair<std::string,std::string>>& Section::data(void){
+        return m_pairs;
+    }
  
 
     //获取节

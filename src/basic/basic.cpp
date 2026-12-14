@@ -1,4 +1,8 @@
 #include "basic.h"
+#include <fstream>
+#include <cstdlib>
+#include <unistd.h>
+#include <sys/wait.h>
 
 
 // 左是否是右的子路径
@@ -44,4 +48,28 @@ ini::Config getCcbConfig(void){
     fin.close();
     return ini::Config::fromString(configString);
 }
+
+int runExe(const std::string& exe_, std::vector<std::string> argv_){
+    pid_t pid = fork();
+    if(pid == -1){//fork失败
+        return -1;
+    }
+    //子进程
+    if(pid == 0){
+        std::vector<char*> argv;
+        for(auto& s: argv_){
+            argv.push_back(s.data());
+        }
+        argv.push_back(nullptr);
+        execvp(exe_.data(), argv.data());
+        _exit(-1);
+        return -1;
+    }
+    wait(NULL);
+    return 0;
+}
+
+
+
+
 
