@@ -1,59 +1,17 @@
 #include "arg.h"
 #include "ini.h"
+#include "basic.h"
 
 #include <string>
 #include <fstream>
 #include <iostream>
 #include <filesystem>
+#include <cstdlib>
+#include <unistd.h>
+#include <sys/wait.h>
 
 namespace fs = std::filesystem;
 
-constexpr std::string VERSION = "0.0.1";
-constexpr std::string CONFIG_FILE_NAME = "ccb.config";
-
-// 左是否是右的子路径
-bool isBase(fs::path path_, fs::path base_){
-    path_ = path_.lexically_normal();
-    base_ = base_.lexically_normal();
-    auto baseIt = base_.begin();
-    auto pathIt = path_.begin();
-    for(;baseIt != base_.end() && pathIt != path_.end();
-        ++baseIt, ++pathIt){
-        if(*baseIt != *pathIt)return false;
-    }
-    if(baseIt == base_.end() && pathIt != path_.end())return true;
-    return false;
-}
-
-
-//递归向上查找项目根目录
-fs::path getProjRootPath(){ 
-    fs::path currentPath = fs::current_path();
-    while(currentPath != currentPath.root_path()){
-        auto config = currentPath / CONFIG_FILE_NAME;
-        if(fs::exists(config) && fs::is_regular_file(config)){
-            return currentPath;
-        }
-        currentPath = currentPath.parent_path();
-    }
-    return "";
-}
-
-//获取项目配置
-ini::Config getCcbConfig(void){
-    fs::path currentPath = fs::current_path();
-    fs::path projRootPath = getProjRootPath();
-    std::ifstream fin;
-    fin.open(projRootPath / CONFIG_FILE_NAME);
-    if(fin.is_open() == false)throw std::runtime_error("ccb：不在项目目录中");
-    std::string configString;
-    std::string configLine;
-    while(std::getline(fin, configLine)){
-        configString += configLine + "\n";
-    }
-    fin.close();
-    return ini::Config::fromString(configString);
-}
 
 // --help输出
 void help(void){
@@ -213,24 +171,39 @@ void ccbNew(const Arg& arg_){
 
 //ccb build
 void ccbBuild(const Arg& arg_){
-    if(arg_.params().size() <= 1){
-        std::cout << "ccb build --release/-r/--debug/-d\n";
-        std::cout << "在build目录中进行构建，并在设定目录中生成目标二进制文件\n";
-        std::cout << "必须输入一个构建选项\n";
-        return;
-    }
     fs::path projRootPath = getProjRootPath();
     fs::path currentPath = fs::current_path();
     ini::Config config = getCcbConfig();
     //debug构建
     if(arg_.hasOption("d")||arg_.hasOption("debug")){
-
+        if(arg_.hasOption("r") || arg_.hasOption("release")){
+            std::cout << "请使用一个构建选项\n";
+            return;
+        }
+        auto pid = fork();       
+        //fork失败
+        if(pid == -1){
+            std::cout << "fork失败\n";
+            exit(-1);
+        }
+        //子进程    exev成clang
+        if(pid == 0){
+            std::cout << "子进程\n";
+            exit(0);
+        }
+        wait(NULL);
+        std::cout << "父进程\n";
+        return;
     }
     //release构建
     if(arg_.hasOption("r")||arg_.hasOption("release")){
+        return;
     }
-
-
+    std::cout << "用法：\n";
+    std::cout << "  ccb build --release/-r/--debug/-d\n";
+    std::cout << "  在build目录中进行构建，并在设定目录中生成目标二进制文件\n";
+    std::cout << "  必须输入一个构建选项\n";
+    return;
 }
 
 //只用于分发命令
