@@ -40,6 +40,7 @@ namespace ini {
     std::string Section::toString(void){
         std::string result;
         for(const auto& p : m_pairs){
+            if(p.first.empty() == true)continue;
             result += p.first+ " = " + p.second + "\n";
         }
         return result;
@@ -64,7 +65,7 @@ namespace ini {
         std::string result;
         result += m_globalSection.toString();
         for(auto& p : m_sections){
-            result += "[" +p.first + "]\n";
+            result += "\n[" +p.first + "]\n\n";
             result += p.second.toString();
         }
         return result;
@@ -101,6 +102,7 @@ namespace ini {
                 case 1: //key
                     if(charOk(c)){
                         if(lineEnd) error("invalid key.");
+                        keyTemp += c;
                     }
                     else if(c == '='){
                         if(keyTemp.empty())error("empty key.");
