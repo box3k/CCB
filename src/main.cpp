@@ -219,6 +219,9 @@ void ccbBuild(const Arg& arg_){
         std::cout << "必须输入一个构建选项\n";
         return;
     }
+    fs::path projRootPath = getProjRootPath();
+    fs::path currentPath = fs::current_path();
+    ini::Config config = getCcbConfig();
     //debug构建
     if(arg_.hasOption("d")||arg_.hasOption("debug")){
 
@@ -264,6 +267,11 @@ int main(int argc, char** argv) {
         return 0;
     }
 
+    //彩蛋
+    if(arg.params()[0] == "ccb"){
+        std::cout << "\n\t哇袄\n\n";
+        return 0;
+    }
     std::cout << "ccb：未知命令\n";
     
     return 0;
