@@ -9,8 +9,13 @@
 
 namespace fs = std::filesystem;
 
+//版本号
 inline constexpr std::string VERSION = "0.0.1";
+//配置文件名
 inline constexpr std::string CONFIG_FILE_NAME = "ccb.config";
+//全局配置位置 相对于家目录
+inline const fs::path GLOBAL_CONFIG_FILE_PATH = ".config/ccb/ccb_global.config";
+
 // 左是否是右的子路径
 bool isBase(fs::path path_, fs::path base_);
 
@@ -20,8 +25,14 @@ fs::path getProjRootPath();
 //获取项目配置
 ini::Config getCcbConfig(void);
 
+//获取ccb全局配置
+ini::Config getGlobalConfig(void);
+
 //fork + exec
 int runExe(const std::string& exe_, std::vector<std::string> argv_);
+
+//检查环境
+bool checkEnv(void);
 
 
 #endif // BASIC_BASIC_H

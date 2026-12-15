@@ -1,8 +1,11 @@
 #include "basic.h"
+#include <iostream>
 #include <fstream>
 #include <cstdlib>
 #include <unistd.h>
 #include <sys/wait.h>
+#include <sys/types.h>
+
 
 
 // 左是否是右的子路径
@@ -39,7 +42,7 @@ ini::Config getCcbConfig(void){
     fs::path projRootPath = getProjRootPath();
     std::ifstream fin;
     fin.open(projRootPath / CONFIG_FILE_NAME);
-    if(fin.is_open() == false)throw std::runtime_error("ccb：不在项目目录中");
+    if(fin.is_open() == false)throw std::runtime_error("ccb：打开项目配置失败");
     std::string configString;
     std::string configLine;
     while(std::getline(fin, configLine)){
@@ -47,6 +50,50 @@ ini::Config getCcbConfig(void){
     }
     fin.close();
     return ini::Config::fromString(configString);
+}
+
+//获取ccb全局配置
+ini::Config getGlobalConfig(void){
+    fs::path home = std::getenv("HOME");
+    fs::path globalConfigPath = home / GLOBAL_CONFIG_FILE_PATH;
+    
+    if(fs::exists(globalConfigPath.parent_path()) == false){
+        fs::create_directories(globalConfigPath.parent_path());
+    }
+    if(fs::is_directory(globalConfigPath.parent_path()) == false){
+        throw std::runtime_error("ccb：" + globalConfigPath.parent_path().string() + " 不是目录");
+    }
+    if(fs::exists(globalConfigPath) == false){
+        std::ofstream fout;
+        fout.open(globalConfigPath);
+        if(fout.is_open() == false){
+            throw std::runtime_error("ccb：创建全局配置失败");
+        }
+        //创建初始全局配置
+        fout << "[global]\n";
+        fout << "clang = /usr/bin/clang\n";
+        fout << "clang++ = /usr/bin/clang++\n";
+        fout << "appLanguage = Chinese\n";
+
+        fout.close();
+    }
+    if(fs::exists(globalConfigPath) && fs::is_directory(globalConfigPath)){
+        throw std::runtime_error("ccb：" + globalConfigPath.string() + "是目录");
+    }
+
+    std::ifstream fin;
+    fin.open(globalConfigPath);
+    if(fin.is_open() == false)throw std::runtime_error("ccb：打开全局配置失败");
+
+    std::string configString;
+    std::string configLine;
+
+    while(std::getline(fin, configLine)){
+        configString += configLine + "\n";
+    }
+    fin.close();
+    return ini::Config::fromString(configString);
+    
 }
 
 int runExe(const std::string& exe_, std::vector<std::string> argv_){
@@ -65,11 +112,53 @@ int runExe(const std::string& exe_, std::vector<std::string> argv_){
         _exit(-1);
         return -1;
     }
-    wait(NULL);
-    return 0;
+    int clangSta;
+    waitpid(pid, &clangSta, 0);
+    if(WIFEXITED(clangSta)){
+        return WEXITSTATUS(clangSta);
+    }
+    return -1;
 }
 
 
 
+//检查环境
+bool checkEnv(void){
+    //检查全局配置
+    try{
+        ini::Config globalConfig = getGlobalConfig();
+        fs::path clangppPath = globalConfig["global"]["clang++"];
+        fs::path clangPath = globalConfig["global"]["clang"];
+
+        if(fs::exists(clangPath) == false){
+            std::cout << "全局配置错误：clang不存在\n";
+            return false;
+        }
+        if(fs::exists(clangppPath) == false){
+            std::cout << "全局配置错误：clang++不存在\n";
+            return false;
+        }
+    }
+    catch(const ini::IniParseError& e){
+        std::cout << "全局配置ini解析错误：" << e.what() << "\n";
+        return false;
+    }
+    //检查项目配置
+    try{
+        fs::path projRootPath = getProjRootPath();
+        if(projRootPath == "")return true;  //如果不在项目中就跳过
+        ini::Config config = getCcbConfig();
+        if(config["project"]["language"] != "c" && config["project"]["language"] != "cpp" ){
+            std::cout << "项目配置错误：language不是cpp或c\n";
+            return false;
+        }
+    }catch(const ini::IniParseError& e){
+        std::cout << "项目配置ini解析错误：" << e.what() << "\n";
+        return false;
+    }
+
+
+    return true;
+}
 
 
