@@ -22,29 +22,32 @@ int ccbNew(const Arg& arg_){
         std::cout << "这不是一个ccb项目\n";
         return -1;
     }
-    if(isBase(currentPath, projRootPath / "src") == false 
-    && currentPath != projRootPath / "src"){
-        std::cout << "创建文件失败：不在src目录中\n";
-        return -1;
-    }
     //循环处理所有参数
     for(size_t i = 1; i < arg_.params().size(); ++i){
         fs::path newFile = arg_.params()[i];
         fs::path ext = newFile.extension();
-        newFile = fs::absolute(newFile).lexically_normal();
+        fs::path createPath;    //创建的位置
+        newFile = fs::absolute(newFile).lexically_normal();  //转为绝对路径
+        // 判断路径
         if(fs::exists(newFile.parent_path()) == false){
             std::cout << "创建文件失败：无效的路径\n";
             return -1;
         }
-        if(fs::exists(newFile.parent_path()) && fs::is_directory(newFile.parent_path()) == false){
+        else if(fs::is_directory(newFile.parent_path()) == false){
             std::cout << "创建文件失败：路径为文件名\n";
             return -1;
         }
+
+        createPath = newFile.parent_path();
+        if(isBase(createPath, projRootPath / "src") == false && createPath != projRootPath / "src"){
+            std::cout << "创建文件失败：创建位置不在src目录中\n";
+            return -1;
+        }
         if(fs::exists(newFile)){
-            std::cout << "创建文件失败：文件已存在或存在同名目录\n";
+            std::cout << "创建文件失败：已存在同名文件或目录\n";
             return -1;   
         }
-        if(ext != ".c" && ext != ".h" && ext != ".cpp" && ext != ".hpp"){
+        if(isStringInList(ext,CODE_FILE_TYPE) == false){
             std::cout << "创建文件失败：不支持的文件类型\n";
             return -1;
         }

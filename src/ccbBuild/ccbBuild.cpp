@@ -4,8 +4,8 @@
 #include <iostream>
 #include <filesystem>
 
-namespace fs = std::filesystem ;
 
+//拼接生成clang编译命令
 std::vector<std::string> makeClangArgv(void){
     fs::path projRootPath = getProjRootPath();
     fs::path currentPath = fs::current_path();
@@ -48,12 +48,12 @@ int ccbBuild(const Arg& arg_){
         if(buildReturn != 0){
             std::cout << "ccb：构建失败\n";
         }
-        else std::cout << "ccb：构建完成\n";
+        else std::cout << "构建完成，目标文件 " << config["project"]["target"] << "\n";
         return buildReturn;
     }
     std::cout << "用法：\n";
     std::cout << "  ccb build --release/-r/--debug/-d\n";
     std::cout << "  在build目录中进行构建，并在设定目录中生成目标二进制文件\n";
     std::cout << "  必须输入一个构建选项\n";
-    return 0;
+    return -1;
 }

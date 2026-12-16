@@ -4,6 +4,8 @@
 #include "ccbNew.h"
 #include "ccbInit.h"
 #include "ccbHelp.h"
+#include "ccbRun.h"
+#include "ccbCheck.h"
 
 #include <string>
 #include <iostream>
@@ -13,27 +15,25 @@
 //只用于分发命令
 int main(int argc, char** argv) {
     Arg arg(argc, argv);
-    if(argc <= 1){  //无参数
-        return ccbHelp(arg);
-    }
-    //ccb --help
-    if(arg.params().empty() && arg.hasOption("help")){
-        return ccbHelp(arg);
-    }
     //ccb --version
-    if(arg.params().empty() && arg.hasOption("version")){
+    if((arg.params().empty() && arg.hasOption("version"))){ 
         std::cout << "ccb - Clean C Builder\n";
         std::cout << "version " << VERSION << "\n";
         return 0;
     }
-    
+
+    //ccb --help
+    if(arg.params().empty()){
+        return ccbHelp(arg);
+    }
+
     //检查配置环境
     if(checkEnv() == false){
         return -1;
     }
 
     //ccb init
-    if(arg.params()[0] == "init"){
+    if(arg.params().at(0) == "init"){
         return ccbInit(arg);
     }
     //ccb new
@@ -43,6 +43,15 @@ int main(int argc, char** argv) {
     //ccb build
     if(arg.params()[0] == "build"){
         return ccbBuild(arg);   
+    }
+
+    //ccb run
+    if(arg.params()[0] == "run"){
+        return ccbRun(arg);   
+    }
+
+    if(arg.params()[0] == "check"){
+        return ccbCheck(arg);;
     }
 
     //彩蛋

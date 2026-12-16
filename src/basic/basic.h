@@ -15,6 +15,10 @@ inline constexpr std::string VERSION = "0.0.1";
 inline constexpr std::string CONFIG_FILE_NAME = "ccb.config";
 //全局配置位置 相对于家目录
 inline const fs::path GLOBAL_CONFIG_FILE_PATH = ".config/ccb/ccb_global.config";
+//合法文件类型
+inline const std::vector<std::string> CODE_FILE_TYPE = {
+    ".c", ".cpp",".h", ".hpp"
+};
 
 // 左是否是右的子路径
 bool isBase(fs::path path_, fs::path base_);
@@ -33,6 +37,9 @@ int runExe(const std::string& exe_, std::vector<std::string> argv_);
 
 //检查环境
 bool checkEnv(void);
+
+//字符串是否在列表中
+bool isStringInList(const std::string& str_, const std::vector<std::string>& list_);
 
 
 #endif // BASIC_BASIC_H

@@ -161,4 +161,11 @@ bool checkEnv(void){
     return true;
 }
 
+//字符串是否在列表中
+bool isStringInList(const std::string& str_, const std::vector<std::string>& list_){
+    for(const std::string& s : list_){
+        if(str_ == s)return true;
+    }
+    return false;
+}
 
