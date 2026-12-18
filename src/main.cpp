@@ -27,8 +27,8 @@ int main(int argc, char** argv) {
         return ccbHelp(arg);
     }
 
-    //检查配置环境
-    if(checkEnv() == false){
+    //检查全局配置环境
+    if(checkGlobalEnv() == false){
         return -1;
     }
 
@@ -36,6 +36,12 @@ int main(int argc, char** argv) {
     if(arg.params().at(0) == "init"){
         return ccbInit(arg);
     }
+
+    //检查项目配置环境
+    if(checkProjEnv() == false){
+        return -1;
+    }
+
     //ccb new
     if(arg.params()[0] == "new"){
         return ccbNew(arg);       
@@ -52,6 +58,7 @@ int main(int argc, char** argv) {
 
     if(arg.params()[0] == "check"){
         return ccbCheck(arg);;
+        return 0;
     }
 
     //彩蛋

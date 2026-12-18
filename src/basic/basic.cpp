@@ -123,7 +123,7 @@ int runExe(const std::string& exe_, std::vector<std::string> argv_){
 
 
 //检查环境
-bool checkEnv(void){
+bool checkGlobalEnv(void){
     //检查全局配置
     try{
         ini::Config globalConfig = getGlobalConfig();
@@ -143,6 +143,12 @@ bool checkEnv(void){
         std::cout << "全局配置ini解析错误：" << e.what() << "\n";
         return false;
     }
+
+
+    return true;
+}
+
+bool checkProjEnv(void){
     //检查项目配置
     try{
         fs::path projRootPath = getProjRootPath();
@@ -157,8 +163,8 @@ bool checkEnv(void){
         return false;
     }
 
-
     return true;
+
 }
 
 //字符串是否在列表中
@@ -168,4 +174,17 @@ bool isStringInList(const std::string& str_, const std::vector<std::string>& lis
     }
     return false;
 }
+
+// 写入配置
+bool writeProjConfig(const ini::Config& config_){
+    std::ofstream fout;
+    fout.open(getProjRootPath() / CONFIG_FILE_NAME);
+    if(fout.is_open() == false){
+        return false;
+    }
+    fout << config_.toString() << "\n";
+    return true;
+
+}
+
 

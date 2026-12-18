@@ -22,22 +22,18 @@ int ccbInit(const Arg& arg_){
         std::cout << "初始化失败：非空目录\n";
         return -1;
     }
-    std::ofstream fout;
 
     std::cout << "· 创建ccb.config\n";
-    fout.open(currentPath / CONFIG_FILE_NAME);
-    if(fout.is_open() == false){
-        std::cout << "创建ccb.config失败\n";
-        return -1;
-    }
     //写入初始化配置
     ini::Config config;
     config["project"]["language"] = "cpp";
     config["project"]["target"] = fs::path("target") / currentPath.filename();
 
     config["src"]["main.cpp"] = "enable";
-    fout << config.toString() << "\n";
-    fout.close();
+    if(writeProjConfig(config) == false){
+        std::cout << "创建ccb.config失败\n";
+        return -1;
+    }
     
     std::cout << "· 创建src目录\n";
     if(fs::create_directories(currentPath / "src") == false){
@@ -45,6 +41,7 @@ int ccbInit(const Arg& arg_){
         return -1;
     }
     std::cout << "· 创建main.cpp\n";
+    std::ofstream fout;
     fout.open(currentPath / "src" / "main.cpp");
     if(fout.is_open() == false){
         std::cout << "创建main.cpp失败\n";

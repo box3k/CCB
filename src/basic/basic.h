@@ -19,6 +19,14 @@ inline const fs::path GLOBAL_CONFIG_FILE_PATH = ".config/ccb/ccb_global.config";
 inline const std::vector<std::string> CODE_FILE_TYPE = {
     ".c", ".cpp",".h", ".hpp"
 };
+//配置中src项的可选项
+inline const std::vector<std::string> CONFIG_SRC_TYPE = {
+    "enable", "disabel"
+};
+//配置中includePath项的可选项
+inline const std::vector<std::string> CONFIG_INCLUDE_PATH_TYPE = {
+    "enable", "disabel"
+};
 
 // 左是否是右的子路径
 bool isBase(fs::path path_, fs::path base_);
@@ -35,11 +43,16 @@ ini::Config getGlobalConfig(void);
 //fork + exec
 int runExe(const std::string& exe_, std::vector<std::string> argv_);
 
-//检查环境
-bool checkEnv(void);
+//检查全局环境
+bool checkGlobalEnv(void);
+
+//检查项目环境
+bool checkProjEnv(void);
 
 //字符串是否在列表中
 bool isStringInList(const std::string& str_, const std::vector<std::string>& list_);
 
+// 写入配置
+bool writeProjConfig(const ini::Config& config_);
 
 #endif // BASIC_BASIC_H

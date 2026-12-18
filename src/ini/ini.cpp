@@ -37,7 +37,7 @@ namespace ini {
         return m_pairs.back().second;
     }
 
-    std::string Section::toString(void){
+    std::string Section::toString(void)const{
         std::string result;
         for(const auto& p : m_pairs){
             if(p.first.empty() == true)continue;
@@ -63,9 +63,19 @@ namespace ini {
         m_sections.emplace_back(std::pair<std::string, Section>{sectionName_, {}});
         return m_sections.back().second;
     }
+
+    //删除key
+    void Section::remove(const std::string& key_){
+        for(size_t i = 0; i < m_pairs.size(); ++i){
+            if(m_pairs[i].first == key_){
+                m_pairs.erase(m_pairs.begin() + i);
+                break;
+            }
+        }
+    }
     
     //序列化为字符串
-    std::string Config::toString(void){
+    std::string Config::toString(void)const{
         std::string result;
         result += m_globalSection.toString();
         for(auto& p : m_sections){
@@ -154,5 +164,9 @@ namespace ini {
         }
 
         return result;
+    }
+    //删除
+    void Config::remove(const std::string& section_, const std::string& key_){
+        (*this)[section_].remove(key_);       
     }
 }
