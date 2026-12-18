@@ -18,6 +18,15 @@ int ccbCheck(const Arg& arg_){
     std::vector<fs::path> unManagedIncludePaths;  //未追踪的头文件
     std::vector<fs::path> uselessSourceFiles;  //无效的c/cpp文件
     std::vector<fs::path> uselessIncludePaths;  //无效的头文件
+    // ccb check --help
+    if(arg_.hasOption("help")){
+        std::cout << "用法：\n";
+        std::cout << "  ccb check --add/--clear\n";
+        std::cout << "  检查未追踪的源码文件与构建配置中无效的项\n";
+        std::cout << "  --add 选项将未追踪的.c/.cpp文件纳入管理\n";
+        std::cout << "  --clear 选项将构建配置中无效的项清除\n";
+        return 0;
+    }
 
     // 递归遍历src目录
     auto getSrcFiles = [&](){

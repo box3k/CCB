@@ -9,10 +9,11 @@
 std::vector<std::string> makeClangArgv(void){
     fs::path projRootPath = getProjRootPath();
     fs::path currentPath = fs::current_path();
+    ini::Config globalConfig = getGlobalConfig();
     ini::Config config = getCcbConfig();
     //拼编译命令
     std::vector<std::string> argv;
-    argv.emplace_back("clang++");    //应用名
+    argv.emplace_back(globalConfig["global"]["clang++"]);    //应用名
 
     //包含路径
     for(auto& p : config["includePath"].data()){
@@ -67,6 +68,6 @@ int ccbBuild(const Arg& arg_){
     std::cout << "  ccb build --release/-r/--debug/-d\n";
     std::cout << "  在build目录中进行构建，并在设定目录中生成目标二进制文件\n";
     std::cout << "  必须输入一个构建选项\n";
-    std::cout << "  TODO：release/debug区分尚未完成\n";
+    std::cout << "  TODO：release/debug区分，以及编译警告等级配置尚未完成\n";
     return -1;
 }
