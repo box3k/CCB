@@ -20,10 +20,10 @@ int ccbRun(const Arg& arg_){
         std::cout << "\t---- run ----\n";
         int runReturn;
         if(arg_.hasForward() == false){
-            runReturn = runExe(config["project"]["target"] , {});
+            runReturn = runExe(absolutePath(config["project"]["target"]) , {});
         }
         else{
-            runReturn = runExe(config["project"]["target"] , arg_.forward().argv());
+            runReturn = runExe(absolutePath(config["project"]["target"]) , arg_.forward().argv());
         }
         if(runReturn != 0){
             std::cout << "ccb：运行失败\n";

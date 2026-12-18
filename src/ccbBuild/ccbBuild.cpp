@@ -30,7 +30,7 @@ std::vector<std::string> makeClangArgv(void){
     }
 
     argv.emplace_back("-o");
-    argv.emplace_back(config["project"]["target"]);
+    argv.emplace_back(absolutePath(config["project"]["target"]));
     return argv;
 }
 
