@@ -64,8 +64,7 @@ int ccbCheck(const Arg& arg_){
         //判断文件无效配置
         for(const auto& s : config["src"].data()){
             fs::path configSrcFilePath = s.first;
-            configSrcFilePath = fs::relative(configSrcFilePath, fs::relative(currentPath, projRootPath));
-            configSrcFilePath = fs::absolute(configSrcFilePath).lexically_normal();
+            configSrcFilePath = absolutePath(configSrcFilePath);
             // 不存在或是目录
             if(fs::exists(configSrcFilePath) == false || fs::is_directory(configSrcFilePath)){
                 configSrcFilePath = fs::relative(configSrcFilePath, projRootPath);
@@ -74,8 +73,7 @@ int ccbCheck(const Arg& arg_){
         }
         for(const auto& s : config["includePath"].data()){
             fs::path includePathInConfig = s.first;
-            includePathInConfig = fs::relative(includePathInConfig, fs::relative(currentPath, projRootPath));
-            includePathInConfig  = fs::absolute(includePathInConfig).lexically_normal();
+            includePathInConfig = absolutePath(includePathInConfig);
             //不存在或者不是目录
             if(fs::exists(includePathInConfig) == false || fs::is_directory(includePathInConfig) == false){
                 includePathInConfig  = fs::relative(includePathInConfig, projRootPath);

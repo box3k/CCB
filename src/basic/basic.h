@@ -55,4 +55,8 @@ bool isStringInList(const std::string& str_, const std::vector<std::string>& lis
 // 写入配置
 bool writeProjConfig(const ini::Config& config_);
 
+// 相对于项目根目录的相对路径
+fs::path absolutePath(fs::path path_);
+
+
 #endif // BASIC_BASIC_H

@@ -14,10 +14,17 @@ std::vector<std::string> makeClangArgv(void){
     std::vector<std::string> argv;
     argv.emplace_back("clang++");    //应用名
 
+    //包含路径
+    for(auto& p : config["includePath"].data()){
+        if(p.second != "enable")continue;
+        fs::path includePath = absolutePath(p.first);
+        argv.emplace_back("-I" + includePath.string());
+    }
+
     //编译单元
     for(auto& p : config["src"].data()){
         if(p.second != "enable")continue;
-        fs::path srcFile = projRootPath / "src/" / p.first;
+        fs::path srcFile = absolutePath(p.first);
         argv.emplace_back(srcFile.string());
     }
 
@@ -44,7 +51,12 @@ int ccbBuild(const Arg& arg_){
         ){
             fs::create_directories(projRootPath / targetPath.parent_path());
         }
-        int buildReturn  = runExe(globalConfig["global"]["clang++"], makeClangArgv());
+        auto clangArgv = makeClangArgv();
+        for(auto s : clangArgv){
+            std::cout << s << " ";
+        }
+        std::cout << "\n\n";
+        int buildReturn  = runExe(globalConfig["global"]["clang++"], clangArgv);
         if(buildReturn != 0){
             std::cout << "ccb：构建失败\n";
         }
@@ -55,5 +67,6 @@ int ccbBuild(const Arg& arg_){
     std::cout << "  ccb build --release/-r/--debug/-d\n";
     std::cout << "  在build目录中进行构建，并在设定目录中生成目标二进制文件\n";
     std::cout << "  必须输入一个构建选项\n";
+    std::cout << "  TODO：release/debug区分尚未完成\n";
     return -1;
 }

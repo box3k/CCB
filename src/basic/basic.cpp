@@ -187,4 +187,14 @@ bool writeProjConfig(const ini::Config& config_){
 
 }
 
+// 相对于项目根目录的相对路径
+fs::path absolutePath(fs::path path_){
+    fs::path projRootPath = getProjRootPath();
+    fs::path currentPath = fs::current_path();
+    path_ = fs::relative(path_, fs::relative(currentPath, projRootPath));
+    path_ = fs::absolute(path_).lexically_normal();
+
+    return path_;
+}
+
 
