@@ -17,7 +17,6 @@ int ccbRun(const Arg& arg_){
         if(buildReturn != 0){
             return buildReturn;
         }
-        std::cout << "\t---- run ----\n";
         int runReturn;
         if(arg_.hasForward() == false){
             runReturn = runExe(absolutePath(config["project"]["target"]) , {});
@@ -37,6 +36,7 @@ int ccbRun(const Arg& arg_){
     std::cout << "  ccb run --release/-r/--debug/-d\n";
     std::cout << "  在build目录中进行构建，并在设定目录中生成目标二进制文件\n";
     std::cout << "  必须输入一个构建选项\n";
+    std::cout << "  接收-- 转发参数\n";
     return -1;
     
 }

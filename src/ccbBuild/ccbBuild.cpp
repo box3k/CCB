@@ -5,34 +5,6 @@
 #include <filesystem>
 
 
-//拼接生成clang编译命令
-std::vector<std::string> makeClangArgv(void){
-    fs::path projRootPath = getProjRootPath();
-    fs::path currentPath = fs::current_path();
-    ini::Config globalConfig = getGlobalConfig();
-    ini::Config config = getCcbConfig();
-    //拼编译命令
-    std::vector<std::string> argv;
-    argv.emplace_back(globalConfig["global"]["clang++"]);    //应用名
-
-    //包含路径
-    for(auto& p : config["includePath"].data()){
-        if(p.second != "enable")continue;
-        fs::path includePath = absolutePath(p.first);
-        argv.emplace_back("-I" + includePath.string());
-    }
-
-    //编译单元
-    for(auto& p : config["src"].data()){
-        if(p.second != "enable")continue;
-        fs::path srcFile = absolutePath(p.first);
-        argv.emplace_back(srcFile.string());
-    }
-
-    argv.emplace_back("-o");
-    argv.emplace_back(absolutePath(config["project"]["target"]));
-    return argv;
-}
 
 //ccb build
 int ccbBuild(const Arg& arg_){

@@ -29,7 +29,7 @@ int ccbInit(const Arg& arg_){
     config["project"]["language"] = "cpp";
     config["project"]["target"] = fs::path("target") / currentPath.filename();
 
-    config["src"]["main.cpp"] = "enable";
+    config["src"]["src/main.cpp"] = "enable";
     if(writeProjConfig(config) == false){
         std::cout << "创建ccb.config失败\n";
         return -1;
@@ -51,7 +51,7 @@ int ccbInit(const Arg& arg_){
     fout <<
 R"(#include <iostream>
 
-int main(void){
+int main(){
     std::cout << "hello world!\n";
 
     return 0;

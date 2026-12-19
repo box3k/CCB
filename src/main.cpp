@@ -6,6 +6,8 @@
 #include "ccbHelp.h"
 #include "ccbRun.h"
 #include "ccbCheck.h"
+#include "ccbUpdate.h"
+#include "ccbAuto.h"
 
 #include <string>
 #include <iostream>
@@ -55,10 +57,20 @@ int main(int argc, char** argv) {
     if(arg.params()[0] == "run"){
         return ccbRun(arg);   
     }
-
+    
+    //ccb check
     if(arg.params()[0] == "check"){
         return ccbCheck(arg);;
-        return 0;
+    }
+
+    //ccb update
+    if(arg.params()[0] == "update"){
+        return ccbUpdate(arg);
+    }
+
+    //ccb auto
+    if(arg.params()[0] == "auto"){
+        return ccbAuto(arg);
     }
 
     //彩蛋

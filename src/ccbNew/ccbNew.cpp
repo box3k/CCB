@@ -8,9 +8,10 @@
 //ccb new生成新文件
 int ccbNew(const Arg& arg_){
     if(arg_.params().size() <= 1){
-        std::cout << "ccb new <file>\n";
-        std::cout << "新建源码文件，同时纳入ccb追踪\n";
-        std::cout << "支持文件类型：.h/,hpp/.c/.cpp\n";
+        std::cout << "用法：\n";
+        std::cout << "  ccb new <file>\n";
+        std::cout << "  新建源码文件，同时纳入ccb追踪\n";
+        std::cout << "  支持文件类型：.h/,hpp/.c/.cpp\n";
         return 0;
     }
     fs::path projRootPath = getProjRootPath();
