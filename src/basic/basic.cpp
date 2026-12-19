@@ -200,33 +200,39 @@ fs::path absolutePath(fs::path path_){
     return path_;
 }
 
-//拼接生成clang编译命令
-std::vector<std::string> makeClangArgv(void){
+//compile_commands.json
+js::JsonNode makeBuildPlan(void){
     fs::path projRootPath = getProjRootPath();
     fs::path currentPath = fs::current_path();
-    ini::Config globalConfig = getGlobalConfig();
     ini::Config config = getCcbConfig();
-    //拼编译命令
-    std::vector<std::string> argv;
-    argv.emplace_back(globalConfig["global"]["clang++"]);    //应用名
-    argv.emplace_back("-std=" + config["project"]["cpp_std"]);
-
-    //包含路径
+    ini::Config globalConfig = getGlobalConfig();
+    js::JsonNode compxx_json{"[]"};
+    //拼包含路径
+    std::vector<std::string> includePaths;
     for(auto& p : config["includePath"].data()){
         if(p.second != "enable")continue;
-        fs::path includePath = absolutePath(p.first);
-        argv.emplace_back("-I" + includePath.string());
+        fs::path includePath = fs::relative(absolutePath(p.first), projRootPath);
+        includePaths.emplace_back(includePath.string());
     }
 
-    //编译单元
-    for(auto& p : config["src"].data()){
+    for(const auto& p :config["src"].data()){
         if(p.second != "enable")continue;
-        fs::path srcFile = absolutePath(p.first);
-        argv.emplace_back(srcFile.string());
+        if(p.first.empty())continue;
+        js::JsonNode obj{"{}"};
+        obj.asObject()["directory"] = js::JsonNode::fromValue(projRootPath.string());
+        obj.asObject()["file"] = js::JsonNode::fromValue(projRootPath/ p.first);
+        auto& argu =  obj.asObject()["arguments"] = js::JsonNode{"[]"};
+        auto& arguArr = argu.asArray();
+        arguArr.emplace_back(js::JsonNode::fromValue(globalConfig["global"]["clang++"]));
+        arguArr.emplace_back(js::JsonNode::fromValue("-std="+config["project"]["cpp_std"]));
+        for(const auto& s : includePaths){
+            arguArr.emplace_back(js::JsonNode::fromValue("-I" + absolutePath(s).string()));
+        }
+        arguArr.emplace_back(js::JsonNode::fromValue("-c"));
+        arguArr.emplace_back(js::JsonNode::fromValue(absolutePath(p.first)));
+        compxx_json.asArray().emplace_back(obj);
     }
-
-
-    return argv;
+    return compxx_json;
 }
 
 

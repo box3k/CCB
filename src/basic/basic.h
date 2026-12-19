@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "ini.h"
+#include "json.h"
 
 namespace fs = std::filesystem;
 
@@ -58,7 +59,7 @@ bool writeProjConfig(const ini::Config& config_);
 // 相对于项目根目录的相对路径
 fs::path absolutePath(fs::path path_);
 
-//拼接生成clang编译命令
-std::vector<std::string> makeClangArgv(void);
+//compile_commands.json
+js::JsonNode makeBuildPlan(void);
 
 #endif // BASIC_BASIC_H
