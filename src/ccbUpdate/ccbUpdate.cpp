@@ -12,6 +12,10 @@ int ccbUpdate(const Arg& arg_){
         return 0;
     }
     auto clangArgv = makeClangArgv();
+    //compile_commands.json生成
+    clangArgv.emplace_back("-MJ");
+    clangArgv.emplace_back(absolutePath("compile_commands.json"));
+    
     clangArgv.emplace_back("-fsyntax-only");
     if(runExe(globalConfig["global"]["clang++"], clangArgv) != 0){
         std::cout << "更新compile_commands.json 失败\n";

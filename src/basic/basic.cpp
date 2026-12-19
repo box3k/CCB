@@ -224,12 +224,6 @@ std::vector<std::string> makeClangArgv(void){
         argv.emplace_back(srcFile.string());
     }
 
-    argv.emplace_back("-o");
-    argv.emplace_back(absolutePath(config["project"]["target"]));
-
-    //compile_commands.json生成
-    argv.emplace_back("-MJ");
-    argv.emplace_back(absolutePath("compile_commands.json"));
 
     return argv;
 }

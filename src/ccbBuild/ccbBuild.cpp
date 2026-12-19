@@ -13,8 +13,8 @@ int ccbBuild(const Arg& arg_){
     ini::Config globalConfig = getGlobalConfig();
 
     // 构建
-    if(arg_.hasOption("d")||arg_.hasOption("debug") 
-    || arg_.hasOption("r")||arg_.hasOption("release")){
+    if(arg_.hasOption("d") || arg_.hasOption("debug") 
+    || arg_.hasOption("r") || arg_.hasOption("release")){
 
         //生成target目录
         fs::path targetPath = config["project"]["target"];
@@ -25,6 +25,8 @@ int ccbBuild(const Arg& arg_){
             fs::create_directories(projRootPath / targetPath.parent_path());
         }
         auto clangArgv = makeClangArgv();
+        clangArgv.emplace_back("-o");
+        clangArgv.emplace_back(absolutePath(config["project"]["target"]));
         for(auto s : clangArgv){
             std::cout << s << " ";
         }
