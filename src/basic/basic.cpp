@@ -209,6 +209,7 @@ std::vector<std::string> makeClangArgv(void){
     //拼编译命令
     std::vector<std::string> argv;
     argv.emplace_back(globalConfig["global"]["clang++"]);    //应用名
+    argv.emplace_back("-std=" + config["project"]["cpp_std"]);
 
     //包含路径
     for(auto& p : config["includePath"].data()){

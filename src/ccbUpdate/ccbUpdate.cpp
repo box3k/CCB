@@ -22,7 +22,7 @@ int ccbUpdate(const Arg& arg_){
         return -1;
     }
     else{
-        std::cout << "更新compile_commands.json 成功\n";
+        std::cout << "已更新compile_commands.json\n";
         return 0;
     }
     

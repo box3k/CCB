@@ -27,6 +27,7 @@ int ccbInit(const Arg& arg_){
     //写入初始化配置
     ini::Config config;
     config["project"]["language"] = "cpp";
+    config["project"]["cpp_std"] = "c++20";
     config["project"]["target"] = fs::path("target") / currentPath.filename();
 
     config["src"]["src/main.cpp"] = "enable";

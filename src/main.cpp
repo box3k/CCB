@@ -1,5 +1,6 @@
 #include "arg.h"
 #include "basic.h"
+
 #include "ccbBuild.h"
 #include "ccbNew.h"
 #include "ccbInit.h"
@@ -8,6 +9,8 @@
 #include "ccbCheck.h"
 #include "ccbUpdate.h"
 #include "ccbAuto.h"
+#include "ccbClean.h"
+#include "ccbRebuild.h"
 
 #include <string>
 #include <iostream>
@@ -25,7 +28,7 @@ int main(int argc, char** argv) {
     }
 
     //ccb --help
-    if(arg.params().empty()){
+    if(arg.params().empty() && (arg.options().size() || arg.hasOption("help"))){
         return ccbHelp(arg);
     }
 
@@ -33,10 +36,22 @@ int main(int argc, char** argv) {
     if(checkGlobalEnv() == false){
         return -1;
     }
+    
+    //无参数检验
+    if(arg.params().empty()){
+        std::cout << "ccb：无输入。请使用\"--help\" 查看帮助\n";
+        return -1;
+    }
 
     //ccb init
-    if(arg.params().at(0) == "init"){
+    if(arg.params()[0] == "init"){
         return ccbInit(arg);
+    }
+
+    //彩蛋
+    if(arg.params()[0] == "ccb"){
+        std::cout << "\n\t哇袄\n\n";
+        return 0;
     }
 
     //检查项目配置环境
@@ -73,12 +88,17 @@ int main(int argc, char** argv) {
         return ccbAuto(arg);
     }
 
-    //彩蛋
-    if(arg.params()[0] == "ccb"){
-        std::cout << "\n\t哇袄\n\n";
-        return 0;
+    //ccb clean
+    if(arg.params()[0] == "clean"){
+        return ccbClean(arg);
     }
-    std::cout << "ccb：未知命令\n";
+
+    //ccb rebuild
+    if(arg.params()[0] == "rebuild"){
+        return ccbRebuild(arg);
+    }
+
+    std::cout << "ccb：未知命令。请使用\"--help\" 查看帮助\n";
     
     return 0;
 }
