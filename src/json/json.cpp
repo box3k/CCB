@@ -437,6 +437,15 @@ namespace js {
         return std::get<bool>(m_value);
     }
 
+    auto JsonNode::asObject(void) -> std::unordered_map<std::string, JsonNode>&{
+        return std::get<std::unordered_map<std::string, JsonNode>>(m_value);
+    } 
+    auto JsonNode::asArray(void) -> std::vector<JsonNode>&{
+        return std::get<std::vector<JsonNode>>(m_value);
+    }
+    auto JsonNode::asString(void) ->  std::string&{
+        return std::get<std::string>(m_value);
+    }
     //前向声明
     static auto jsonStringToStdString(const std::string& nodeStr_) -> std::string;
     static auto jsonNumberToStdString(double nodeNumber_) -> std::string;

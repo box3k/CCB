@@ -61,6 +61,9 @@ namespace js {
         auto asString(void) const ->  const std::string&;                              //作为字符串读取
         auto asArray(void) const -> const std::vector<JsonNode>&;                      //作为数组读取
         auto asObject(void) const -> const std::unordered_map<std::string, JsonNode>&; //作为JSON对象读取
+        auto asString(void) -> std::string&;                              //作为字符串读取
+        auto asArray(void) -> std::vector<JsonNode>&;                      //作为数组读取
+        auto asObject(void) -> std::unordered_map<std::string, JsonNode>&; //作为JSON对象读取
         
         // 序列化为文本
         auto parseToString(size_t depth_ = 0) const -> std::string;

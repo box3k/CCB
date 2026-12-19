@@ -40,7 +40,7 @@ int main(int argc, char** argv) {
     //无参数检验
     if(arg.params().empty()){
         std::cout << "ccb：无输入。请使用\"--help\" 查看帮助\n";
-        return -1;
+        return 0;
     }
 
     //ccb init
