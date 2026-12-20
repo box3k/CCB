@@ -11,7 +11,7 @@
 namespace fs = std::filesystem;
 
 //版本号
-inline constexpr std::string VERSION = "0.0.1";
+inline constexpr std::string VERSION = "0.0.2"; 
 //配置文件名
 inline constexpr std::string CONFIG_FILE_NAME = "ccb.config";
 //全局配置位置 相对于家目录
