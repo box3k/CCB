@@ -46,8 +46,13 @@ int ccbBuild(const Arg& arg_){
             for(const auto& arg : argArr){
                 argv.emplace_back(arg.asString());
             }
+            //目标.o
             argv.emplace_back("-o");
             argv.emplace_back(buildPath / fileName);
+            //目标.d
+            argv.emplace_back("-MMD");
+            argv.emplace_back("-MF");
+            argv.emplace_back(buildPath / (fileName + ".d"));
 
             if(arg_.hasOption("d") || arg_.hasOption("debug")){
             }
@@ -61,7 +66,7 @@ int ccbBuild(const Arg& arg_){
         }
         linkArgv.emplace_back("-o");
         fs::path targetFile = projRootPath / config["project"]["target"];
-        linkArgv.emplace_back(targetFile.string());
+        linkArgv.emplace_back(targetFile);
         fs::path targetPath = targetFile.parent_path();
         if(fs::exists(targetPath) && fs::is_directory(targetPath) == false){
             std::cout << "构建失败：目标路径存在同名文件 " << targetPath << "\n";

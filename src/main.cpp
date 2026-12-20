@@ -98,7 +98,7 @@ int main(int argc, char** argv) {
         return ccbRebuild(arg);
     }
 
-    std::cout << "ccb：未知命令。请使用\"--help\" 查看帮助\n";
+    std::cout << "ccb：未知命令\"" << arg.params()[0] << "\"。请使用\"--help\" 查看帮助\n";
     
     return 0;
 }

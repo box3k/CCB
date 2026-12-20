@@ -15,7 +15,7 @@ int ccbClean(const Arg& arg_){
     
     fs::remove_all(projRootPath / "target");
     fs::remove_all(projRootPath / "build");
-    std::cout << "已清理构建产物与目标二进制\n";
+    std::cout << "已清理构建产物与目标二进制文件\n";
     
     return 0;
 }

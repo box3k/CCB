@@ -152,9 +152,12 @@ bool checkProjEnv(void){
     //检查项目配置
     try{
         fs::path projRootPath = getProjRootPath();
-        if(projRootPath == "")return true;  //如果不在项目中就跳过
+        if(projRootPath == ""){
+            std::cout << "当前不在项目目录中\n";
+            return false;
+        }
         ini::Config config = getCcbConfig();
-        if(config["project"]["language"] != "c" && config["project"]["language"] != "cpp" ){
+        if(isStringInList(config["project"]["language"], {"c", "cpp"}) == false){
             std::cout << "项目配置错误：language不是cpp或c\n";
             return false;
         }
