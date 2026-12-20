@@ -1,3 +1,2 @@
-给update和build抽出一个公共基底makeBuildPlan
-
-build需要改成分别编译再链接
+1、增量编译
+2、并行编译
